@@ -5,7 +5,10 @@ import os
 from dotenv import load_dotenv
 from flask import Flask, render_template
 
-from models import db
+from models import Player, db
+
+# Positions in the order the squad is listed.
+POSITION_ORDER = {"GK": 1, "DEF": 2, "MID": 3, "FWD": 4}
 
 # Read DATABASE_URL and SECRET_KEY from .env when running locally.
 # On Render there is no .env file. The values come from the dashboard.
@@ -33,3 +36,11 @@ db.init_app(app)
 def index():
     """Show the home page."""
     return render_template("index.html")
+
+
+@app.route("/players")
+def list_players():
+    """List the squad by position (GK to FWD), then by shirt number."""
+    position_order = db.case(POSITION_ORDER, value=Player.position)
+    players = Player.query.order_by(position_order, Player.shirt_number).all()
+    return render_template("players.html", players=players)
