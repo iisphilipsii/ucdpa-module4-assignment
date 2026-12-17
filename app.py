@@ -3,7 +3,7 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, render_template
 
 from models import db
 
@@ -31,5 +31,5 @@ db.init_app(app)
 
 @app.route("/")
 def index():
-    """Show message to prove the app is running."""
-    return "Squad Builder is running."
+    """Show the home page."""
+    return render_template("index.html")
