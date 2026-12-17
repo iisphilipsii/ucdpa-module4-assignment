@@ -1,0 +1,17 @@
+# Render Blueprint for Squad Builder.
+# The database is on Neon.
+services:
+  - type: web
+    name: squad-builder
+    runtime: python
+    plan: free
+    # Same region as the Neon database, so queries travel a short way.
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      # Secret values typed into the Render dashboard, never in Git.
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
