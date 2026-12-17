@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set active_page = "squad" %}
+
+{% block title %}Add player · Squad Builder{% endblock %}
+
+{% block content %}
+    <p><a href="{{ url_for('list_players') }}">‹ Back to squad</a></p>
+    <h1>Add player</h1>
+
+    <form class="card" method="post">
+        <div class="form-grid">
+            <div>
+                <label for="first_name">First name</label>
+                <input id="first_name" name="first_name" type="text">
+            </div>
+            <div>
+                <label for="last_name">Last name</label>
+                <input id="last_name" name="last_name" type="text">
+            </div>
+            <div>
+                <label for="position">Position</label>
+                <select id="position" name="position">
+                    <option value="GK">Goalkeeper (GK)</option>
+                    <option value="DEF">Defender (DEF)</option>
+                    <option value="MID">Midfielder (MID)</option>
+                    <option value="FWD">Forward (FWD)</option>
+                </select>
+            </div>
+            <div>
+                <label for="shirt_number">Shirt number</label>
+                <input id="shirt_number" name="shirt_number" type="number">
+            </div>
+        </div>
+        <div class="actions">
+            <button class="button" type="submit">Save player</button>
+            <a class="button button-secondary" href="{{ url_for('list_players') }}">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

@@ -9,6 +9,7 @@
             <h1>Squad</h1>
             <p class="muted">{{ players|length }} player{% if players|length != 1 %}s{% endif %}</p>
         </div>
+        <a class="button" href="{{ url_for('add_player') }}">Add player</a>
     </div>
 
     {% if players %}
