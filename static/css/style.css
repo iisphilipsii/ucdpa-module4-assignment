@@ -1,0 +1,329 @@
+/* Squad Builder stylesheet.
+   The colours come from the logo: green and navy. */
+
+/* ---------- Colours, spacing and sizes ---------- */
+/* Defined once here, so changing only needs one edit. */
+:root {
+    --color-green: #15803d;
+    --color-green-dark: #166534;
+    --color-green-light: #f0fdf4;
+    --color-navy: #0f172a;
+    --color-muted: #52525b;
+    --color-border: #d4d4d8;
+    --color-background: #f4f4f5;
+    --color-surface: #ffffff;
+    --color-error: #b91c1c;
+    --color-error-light: #fef2f2;
+
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    --radius: 0.5rem;
+    --max-width: 60rem;
+    --font-body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+/* Padding and borders count inside an element's width, so sizes add up. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* A column layout keeps the footer at the bottom of short pages. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    line-height: 1.5;
+    color: var(--color-navy);
+    background: var(--color-background);
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+}
+
+h1,
+h2 {
+    margin: 0 0 var(--space-s);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin: 0 0 var(--space-m);
+}
+
+a {
+    color: var(--color-green);
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+/* A clear outline for keyboard users, in the brand colour. */
+:focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+/* Keeps lines a readable length and centres the page on wide screens. */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: var(--space-m);
+    padding-right: var(--space-m);
+}
+
+.card {
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.hero {
+    padding: var(--space-xl) var(--space-l);
+    text-align: center;
+}
+
+.hero p {
+    color: var(--color-muted);
+}
+
+/* Page title on the left, main button on the right. */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-m);
+    margin-bottom: var(--space-l);
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-m) 0;
+    color: var(--color-navy);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    gap: var(--space-l);
+}
+
+/* The border is always there but invisible, so the active link
+   doesn't make the header jump when its underline appears. */
+.site-nav a {
+    padding: var(--space-m) 0;
+    border-bottom: 3px solid transparent;
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    color: var(--color-navy);
+}
+
+.site-nav a[aria-current="page"] {
+    border-bottom-color: var(--color-green);
+    color: var(--color-navy);
+    font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+/* .button works on links and on <button> elements, so both look the same. */
+.button {
+    display: inline-block;
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--color-green);
+    border-radius: var(--radius);
+    background: var(--color-green);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--color-green-dark);
+}
+
+.button-secondary {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-navy);
+}
+
+.button-secondary:hover {
+    background: var(--color-background);
+}
+
+.button-small {
+    padding: var(--space-xs) var(--space-s);
+    font-size: 0.875rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+}
+
+.hero .actions {
+    justify-content: center;
+}
+
+/* ---------- Tables ---------- */
+/* The wrapper draws the rounded box and lets a wide table scroll sideways. */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: var(--space-s) var(--space-m);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+}
+
+th {
+    background: var(--color-background);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- Forms ---------- */
+/* Two fields side by side, as in the wireframes. */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+    margin-bottom: var(--space-l);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-weight: 600;
+}
+
+/* Form controls do not inherit the page font by default. */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: var(--space-s);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-navy);
+    font: inherit;
+}
+
+/* ---------- Flash messages ---------- */
+.flash {
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-left-width: 4px;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.flash-success {
+    border-color: var(--color-green);
+    background: var(--color-green-light);
+}
+
+.flash-error {
+    border-color: var(--color-error);
+    background: var(--color-error-light);
+    color: var(--color-error);
+    font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    padding: var(--space-l) 0;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+/* ---------- Phones ---------- */
+/* On narrow screens: stack the header, let the nav wrap, keep tables
+   wide enough to read and use one form column. */
+@media (max-width: 40rem) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-nav {
+        flex-wrap: wrap;
+        gap: var(--space-m);
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-wrap table {
+        min-width: 32rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
