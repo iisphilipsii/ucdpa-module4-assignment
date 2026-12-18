@@ -4,6 +4,7 @@ import os
 
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, url_for
+from sqlalchemy.exc import IntegrityError
 
 from models import Player, db
 
@@ -33,6 +34,25 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
 db.init_app(app)
 
 
+def check_player_form(form):
+    """Return an error message if the player form is invalid, else None."""
+    first_name = form["first_name"].strip()
+    last_name = form["last_name"].strip()
+    if not first_name or not last_name:
+        return "Please enter a first name and a last name."
+    if len(first_name) > 50 or len(last_name) > 50:
+        return "Names can be at most 50 characters long."
+    if form["position"] not in POSITION_ORDER:
+        return "Please choose a position from the list."
+    try:
+        shirt_number = int(form["shirt_number"])
+    except ValueError:
+        return "Shirt number must be a whole number from 1 to 99."
+    if shirt_number < 1 or shirt_number > 99:
+        return "Shirt number must be a whole number from 1 to 99."
+    return None
+
+
 @app.route("/")
 def index():
     """Show the home page."""
@@ -51,14 +71,29 @@ def list_players():
 def add_player():
     """Show the add player form, and save the new player when it's sent."""
     if request.method == "POST":
+        error = check_player_form(request.form)
+        if error:
+            # Show the form again with what was typed, with the error.
+            flash(error, "error")
+            return render_template("player_form.html", player=request.form)
         player = Player(
-            first_name=request.form["first_name"],
-            last_name=request.form["last_name"],
+            first_name=request.form["first_name"].strip(),
+            last_name=request.form["last_name"].strip(),
             position=request.form["position"],
             shirt_number=int(request.form["shirt_number"]),
         )
         db.session.add(player)
-        db.session.commit()
+        try:
+            db.session.commit()
+        except IntegrityError:
+            # The UNIQUE rule on shirt_number refused the save. Roll back so
+            # the session can be used again, then let user pick again.
+            db.session.rollback()
+            flash(
+                f"Shirt number {player.shirt_number} is already taken.",
+                "error",
+            )
+            return render_template("player_form.html", player=request.form)
         flash(
             f"Player added: {player.first_name} {player.last_name} "
             f"(#{player.shirt_number}).",
@@ -66,4 +101,4 @@ def add_player():
         )
         # Redirect after saving, so refreshing the page can't add it twice.
         return redirect(url_for("list_players"))
-    return render_template("player_form.html")
+    return render_template("player_form.html", player=None)
