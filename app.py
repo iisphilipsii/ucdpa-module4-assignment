@@ -143,3 +143,18 @@ def edit_player(player_id):
     return render_template(
         "player_form.html", player=player, title="Edit player"
     )
+
+
+@app.route("/players/<int:player_id>/delete", methods=["POST"])
+def delete_player(player_id):
+    """Delete one player, and with them any teamsheet selections."""
+    player = db.get_or_404(Player, player_id)
+    # Build the message first. After the commit the player is gone.
+    message = (
+        f"Player deleted: {player.first_name} {player.last_name} "
+        f"(#{player.shirt_number})."
+    )
+    db.session.delete(player)
+    db.session.commit()
+    flash(message, "success")
+    return redirect(url_for("list_players"))

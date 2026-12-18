@@ -248,6 +248,11 @@ tr:last-child td {
     white-space: nowrap;
 }
 
+/* Inline keeps Delete beside Edit. */
+.actions-cell form {
+    display: inline;
+}
+
 /* ---------- Forms ---------- */
 /* Two fields side by side, as in the wireframes. */
 .form-grid {
