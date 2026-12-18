@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% set active_page = "squad" %}
 
-{% block title %}Add player · Squad Builder{% endblock %}
+{% block title %}{{ title }} · Squad Builder{% endblock %}
 
 {% block content %}
-    <p><a href="{{ url_for('list_players') }}"> Back to squad</a></p>
-    <h1>Add player</h1>
+    <p><a href="{{ url_for('list_players') }}">‹ Back to squad</a></p>
+    <h1>{{ title }}</h1>
 
     <form class="card" method="post">
         <div class="form-grid">

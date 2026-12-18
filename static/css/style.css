@@ -242,6 +242,12 @@ tr:last-child td {
     border-bottom: none;
 }
 
+/* Edit and Delete buttons sit on the right. */
+.actions-cell {
+    text-align: right;
+    white-space: nowrap;
+}
+
 /* ---------- Forms ---------- */
 /* Two fields side by side, as in the wireframes. */
 .form-grid {

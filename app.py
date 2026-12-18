@@ -75,7 +75,9 @@ def add_player():
         if error:
             # Show the form again with what was typed, with the error.
             flash(error, "error")
-            return render_template("player_form.html", player=request.form)
+            return render_template(
+                "player_form.html", player=request.form, title="Add player"
+            )
         player = Player(
             first_name=request.form["first_name"].strip(),
             last_name=request.form["last_name"].strip(),
@@ -93,7 +95,9 @@ def add_player():
                 f"Shirt number {player.shirt_number} is already taken.",
                 "error",
             )
-            return render_template("player_form.html", player=request.form)
+            return render_template(
+                "player_form.html", player=request.form, title="Add player"
+            )
         flash(
             f"Player added: {player.first_name} {player.last_name} "
             f"(#{player.shirt_number}).",
@@ -101,4 +105,41 @@ def add_player():
         )
         # Redirect after saving, so refreshing the page can't add it twice.
         return redirect(url_for("list_players"))
-    return render_template("player_form.html", player=None)
+    return render_template("player_form.html", player=None, title="Add player")
+
+
+@app.route("/players/<int:player_id>/edit", methods=["GET", "POST"])
+def edit_player(player_id):
+    """Show the form filled in for one player, and save any changes."""
+    player = db.get_or_404(Player, player_id)
+    if request.method == "POST":
+        error = check_player_form(request.form)
+        if error:
+            flash(error, "error")
+            return render_template(
+                "player_form.html", player=request.form, title="Edit player"
+            )
+        player.first_name = request.form["first_name"].strip()
+        player.last_name = request.form["last_name"].strip()
+        player.position = request.form["position"]
+        player.shirt_number = int(request.form["shirt_number"])
+        try:
+            db.session.commit()
+        except IntegrityError:
+            # Another player has this number. Rolling back also resets this
+            # player to the saved values, so need to take number from the form.
+            db.session.rollback()
+            number = int(request.form["shirt_number"])
+            flash(f"Shirt number {number} is already taken.", "error")
+            return render_template(
+                "player_form.html", player=request.form, title="Edit player"
+            )
+        flash(
+            f"Player updated: {player.first_name} {player.last_name} "
+            f"(#{player.shirt_number}).",
+            "success",
+        )
+        return redirect(url_for("list_players"))
+    return render_template(
+        "player_form.html", player=player, title="Edit player"
+    )
