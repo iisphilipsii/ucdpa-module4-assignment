@@ -9,6 +9,7 @@
             <h1>Teamsheets</h1>
             <p class="muted">{{ teamsheets|length }} teamsheet{% if teamsheets|length != 1 %}s{% endif %} · latest match date first</p>
         </div>
+        <a class="button" href="{{ url_for('add_teamsheet') }}">New teamsheet</a>
     </div>
 
     {% if teamsheets %}

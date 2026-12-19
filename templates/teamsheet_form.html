@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% set active_page = "teamsheets" %}
+
+{% block title %}New teamsheet · Squad Builder{% endblock %}
+
+{% block content %}
+    <p><a href="{{ url_for('list_teamsheets') }}">&lsaquo; Back to teamsheets</a></p>
+    <h1>New teamsheet</h1>
+
+    <form method="post">
+        <section class="card form-section">
+            <h2>Match details</h2>
+            <div class="form-grid">
+                <div>
+                    <label for="opponent">Opponent</label>
+                    <input id="opponent" name="opponent" type="text" value="{{ form.opponent }}" maxlength="100" required>
+                </div>
+                <div>
+                    <label for="match_date">Match date</label>
+                    <input id="match_date" name="match_date" type="date" value="{{ form.match_date }}" required>
+                </div>
+                <div>
+                    <label for="venue">Venue</label>
+                    <select id="venue" name="venue">
+                        <option value="Home" {% if form.venue == "Home" %}selected{% endif %}>Home</option>
+                        <option value="Away" {% if form.venue == "Away" %}selected{% endif %}>Away</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="formation">Formation</label>
+                    <select id="formation" name="formation">
+                        {% for formation in formations %}
+                            <option value="{{ formation }}" {% if form.formation == formation %}selected{% endif %}>{{ formation }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="3">{{ form.notes }}</textarea>
+        </section>
+
+        <section class="card form-section">
+            <h2>Pick your team</h2>
+            <p class="muted">Choose Starting or Sub for each player you want. Up to 11 starters and 7 subs.</p>
+            <div class="pick-groups">
+                {% for code, group_name in position_groups.items() %}
+                    <div class="pick-group">
+                        <h3>{{ group_name }} ({{ code }})</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Player</th>
+                                        <th>Selection</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for player in players if player.position == code %}
+                                        {% set role = form.get("role_" ~ player.id) %}
+                                        <tr>
+                                            <td><strong>{{ player.shirt_number }}</strong></td>
+                                            <td>{{ player.first_name }} {{ player.last_name }}</td>
+                                            <td>
+                                                <select name="role_{{ player.id }}" aria-label="Selection for {{ player.first_name }} {{ player.last_name }}">
+                                                    <option value="">Not selected</option>
+                                                    <option value="Starting" {% if role == "Starting" %}selected{% endif %}>Starting</option>
+                                                    <option value="Sub" {% if role == "Sub" %}selected{% endif %}>Sub</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <div class="actions">
+            <button class="button" type="submit">Save teamsheet</button>
+            <a class="button button-secondary" href="{{ url_for('list_teamsheets') }}">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

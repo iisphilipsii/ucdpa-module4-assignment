@@ -1,15 +1,27 @@
 """Squad Builder: a Flask web app for managing a football squad."""
 
 import os
+from datetime import date
 
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, url_for
 from sqlalchemy.exc import IntegrityError
 
-from models import Player, Teamsheet, db
+from models import Player, Teamsheet, TeamsheetPlayer, db
 
 # Positions in the order the squad is listed.
 POSITION_ORDER = {"GK": 1, "DEF": 2, "MID": 3, "FWD": 4}
+
+# The formations the teamsheet form offers.
+FORMATIONS = ["4-4-2", "4-3-3", "4-2-3-1", "3-5-2"]
+
+# Headings for the position groups on the teamsheet form, in squad order.
+POSITION_GROUPS = {
+    "GK": "Goalkeepers",
+    "DEF": "Defenders",
+    "MID": "Midfielders",
+    "FWD": "Forwards",
+}
 
 # Read DATABASE_URL and SECRET_KEY from .env when running locally.
 # On Render there is no .env file. The values come from the dashboard.
@@ -50,6 +62,24 @@ def check_player_form(form):
         return "Shirt number must be a whole number from 1 to 99."
     if shirt_number < 1 or shirt_number > 99:
         return "Shirt number must be a whole number from 1 to 99."
+    return None
+
+
+def check_teamsheet_form(form):
+    """Return an error message if the match details are invalid, else None."""
+    opponent = form["opponent"].strip()
+    if not opponent:
+        return "Please enter the opponent."
+    if len(opponent) > 100:
+        return "The opponent can be at most 100 characters long."
+    try:
+        date.fromisoformat(form["match_date"])
+    except ValueError:
+        return "Please enter a valid match date."
+    if form["venue"] not in ("Home", "Away"):
+        return "Please choose Home or Away."
+    if form["formation"] not in FORMATIONS:
+        return "Please choose a formation from the list."
     return None
 
 
@@ -165,3 +195,58 @@ def list_teamsheets():
     """List every teamsheet, with the latest match first."""
     teamsheets = Teamsheet.query.order_by(Teamsheet.match_date.desc()).all()
     return render_template("teamsheets.html", teamsheets=teamsheets)
+
+
+@app.route("/teamsheets/new", methods=["GET", "POST"])
+def add_teamsheet():
+    """Show the new teamsheet form, and save the teamsheet when it's sent."""
+    position_order = db.case(POSITION_ORDER, value=Player.position)
+    players = Player.query.order_by(position_order, Player.shirt_number).all()
+    if request.method == "POST":
+        error = check_teamsheet_form(request.form)
+        starters = []
+        subs = []
+        for player in players:
+            role = request.form.get(f"role_{player.id}")
+            if role == "Starting":
+                starters.append(player)
+            elif role == "Sub":
+                subs.append(player)
+        if not error and len(starters) > 11:
+            error = f"You picked {len(starters)} starters. The most is 11."
+        if not error and len(subs) > 7:
+            error = f"You picked {len(subs)} subs. The most is 7."
+        if error:
+            flash(error, "error")
+        else:
+            teamsheet = Teamsheet(
+                opponent=request.form["opponent"].strip(),
+                match_date=date.fromisoformat(request.form["match_date"]),
+                venue=request.form["venue"],
+                formation=request.form["formation"],
+                notes=request.form["notes"].strip() or None,
+            )
+            for player in starters:
+                selection = TeamsheetPlayer(player=player, role="Starting")
+                teamsheet.selections.append(selection)
+            for player in subs:
+                selection = TeamsheetPlayer(player=player, role="Sub")
+                teamsheet.selections.append(selection)
+            # One commit saves the teamsheet and all its selections in a
+            # single transaction. every row is saved or none are.
+            db.session.add(teamsheet)
+            db.session.commit()
+            flash(
+                f"Teamsheet saved: {teamsheet.opponent} "
+                f"({len(starters)} starters, {len(subs)} subs).",
+                "success",
+            )
+            return redirect(url_for("list_teamsheets"))
+    # A first visit, or a form with a problem - show it with what was typed.
+    return render_template(
+        "teamsheet_form.html",
+        players=players,
+        position_groups=POSITION_GROUPS,
+        formations=FORMATIONS,
+        form=request.form,
+    )

@@ -281,6 +281,29 @@ textarea {
     font: inherit;
 }
 
+/* ---------- Teamsheet form ---------- */
+.form-section {
+    margin-bottom: var(--space-l);
+}
+
+/* The position groups flow into two columns, as in the wireframe. */
+.pick-groups {
+    columns: 2;
+    column-gap: var(--space-l);
+}
+
+/* Keep each group whole instead of splitting it across the columns. */
+.pick-group {
+    break-inside: avoid;
+    padding-bottom: var(--space-m);
+}
+
+.pick-group h3 {
+    margin: 0 0 var(--space-s);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
 /* ---------- Flash messages ---------- */
 .flash {
     padding: var(--space-s) var(--space-m);
@@ -336,5 +359,9 @@ textarea {
 
     .form-grid {
         grid-template-columns: 1fr;
+    }
+    
+    .pick-groups {
+        columns: 1;
     }
 }
