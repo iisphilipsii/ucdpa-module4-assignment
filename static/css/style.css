@@ -304,6 +304,42 @@ textarea {
     font-size: 0.875rem;
 }
 
+/* ---------- Teamsheet page ---------- */
+/* Starters on the left. Subs and notes on the right. */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l);
+    align-items: start;
+}
+
+.detail-grid .card + .card {
+    margin-top: var(--space-l);
+}
+
+.detail-grid h3 {
+    margin: var(--space-m) 0 var(--space-xs);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+/* Lists of players, one per line, with the shirt number first. */
+.player-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.player-list li {
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.player-list strong {
+    display: inline-block;
+    width: 2rem;
+}
+
 /* ---------- Flash messages ---------- */
 .flash {
     padding: var(--space-s) var(--space-m);
@@ -335,7 +371,7 @@ textarea {
 }
 
 /* ---------- Phones ---------- */
-/* On narrow screens: stack the header, let the nav wrap, keep tables
+/* On narrow screens, stack the header, the nav wraps, keep tables
    wide enough to read and use one form column. */
 @media (max-width: 40rem) {
     .header-inner {
@@ -360,8 +396,12 @@ textarea {
     .form-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .pick-groups {
         columns: 1;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
     }
 }

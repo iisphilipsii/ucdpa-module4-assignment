@@ -22,6 +22,7 @@
                         <th>Venue</th>
                         <th>Formation</th>
                         <th>Players picked</th>
+                        <th class="actions-cell">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -32,6 +33,9 @@
                             <td>{{ teamsheet.venue }}</td>
                             <td>{{ teamsheet.formation }}</td>
                             <td>{{ teamsheet.count_role("Starting") }} + {{ teamsheet.count_role("Sub") }} subs</td>
+                            <td class="actions-cell">
+                                <a class="button button-secondary button-small" href="{{ url_for('view_teamsheet', teamsheet_id=teamsheet.id) }}">View</a>
+                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>

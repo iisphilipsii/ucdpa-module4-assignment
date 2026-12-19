@@ -250,3 +250,31 @@ def add_teamsheet():
         formations=FORMATIONS,
         form=request.form,
     )
+
+
+@app.route("/teamsheets/<int:teamsheet_id>")
+def view_teamsheet(teamsheet_id):
+    """Show one teamsheet: the match details, the starters and the subs."""
+    teamsheet = db.get_or_404(Teamsheet, teamsheet_id)
+    position_order = db.case(POSITION_ORDER, value=Player.position)
+    selections = (
+        TeamsheetPlayer.query.filter_by(teamsheet_id=teamsheet.id)
+        .join(Player)
+        .order_by(position_order, Player.shirt_number)
+        .all()
+    )
+    # Starters are grouped by position for the page. Subs are one list.
+    starters = {code: [] for code in POSITION_GROUPS}
+    subs = []
+    for selection in selections:
+        if selection.role == "Starting":
+            starters[selection.player.position].append(selection.player)
+        else:
+            subs.append(selection.player)
+    return render_template(
+        "teamsheet.html",
+        teamsheet=teamsheet,
+        starters=starters,
+        subs=subs,
+        position_groups=POSITION_GROUPS,
+    )

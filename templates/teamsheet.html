@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% set active_page = "teamsheets" %}
+
+{% block title %}vs {{ teamsheet.opponent }} · Squad Builder{% endblock %}
+
+{% block content %}
+    <p><a href="{{ url_for('list_teamsheets') }}">&lsaquo; Back to teamsheets</a></p>
+    <div class="page-header">
+        <div>
+            <h1>vs {{ teamsheet.opponent }}</h1>
+            <p class="muted">{{ teamsheet.match_date.strftime("%A %d %B %Y") }} · {{ teamsheet.venue }} · {{ teamsheet.formation }}</p>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        <section class="card">
+            <h2>Starting eleven</h2>
+            {% for code, group_name in position_groups.items() %}
+                {% if starters[code] %}
+                    <h3>{{ group_name }}</h3>
+                    <ul class="player-list">
+                        {% for player in starters[code] %}
+                            <li><strong>{{ player.shirt_number }}</strong> {{ player.first_name }} {{ player.last_name }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endfor %}
+            {% if teamsheet.count_role("Starting") == 0 %}
+                <p class="muted">No starters picked.</p>
+            {% endif %}
+        </section>
+
+        <div>
+            <section class="card">
+                <h2>Substitutes</h2>
+                {% if subs %}
+                    <ul class="player-list">
+                        {% for player in subs %}
+                            <li><strong>{{ player.shirt_number }}</strong> {{ player.first_name }} {{ player.last_name }} ({{ player.position }})</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">No subs picked.</p>
+                {% endif %}
+            </section>
+
+            {% if teamsheet.notes %}
+                <section class="card">
+                    <h2>Notes</h2>
+                    <p>{{ teamsheet.notes }}</p>
+                </section>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
