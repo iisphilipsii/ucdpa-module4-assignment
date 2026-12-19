@@ -35,6 +35,9 @@
                             <td>{{ teamsheet.count_role("Starting") }} + {{ teamsheet.count_role("Sub") }} subs</td>
                             <td class="actions-cell">
                                 <a class="button button-secondary button-small" href="{{ url_for('view_teamsheet', teamsheet_id=teamsheet.id) }}">View</a>
+                                <form method="post" action="{{ url_for('delete_teamsheet', teamsheet_id=teamsheet.id) }}">
+                                    <button class="button button-secondary button-small" type="submit">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     {% endfor %}

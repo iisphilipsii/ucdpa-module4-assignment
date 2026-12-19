@@ -278,3 +278,15 @@ def view_teamsheet(teamsheet_id):
         subs=subs,
         position_groups=POSITION_GROUPS,
     )
+
+
+@app.route("/teamsheets/<int:teamsheet_id>/delete", methods=["POST"])
+def delete_teamsheet(teamsheet_id):
+    """Delete one teamsheet, and with it all of its selections."""
+    teamsheet = db.get_or_404(Teamsheet, teamsheet_id)
+    # Build the message first. After commit teamsheet gone
+    message = f"Teamsheet deleted: {teamsheet.opponent}."
+    db.session.delete(teamsheet)
+    db.session.commit()
+    flash(message, "success")
+    return redirect(url_for("list_teamsheets"))

@@ -10,6 +10,9 @@
             <h1>vs {{ teamsheet.opponent }}</h1>
             <p class="muted">{{ teamsheet.match_date.strftime("%A %d %B %Y") }} · {{ teamsheet.venue }} · {{ teamsheet.formation }}</p>
         </div>
+        <form method="post" action="{{ url_for('delete_teamsheet', teamsheet_id=teamsheet.id) }}">
+            <button class="button button-secondary" type="submit">Delete teamsheet</button>
+        </form>
     </div>
 
     <div class="detail-grid">
