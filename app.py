@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, url_for
 from sqlalchemy.exc import IntegrityError
 
-from models import Player, db
+from models import Player, Teamsheet, db
 
 # Positions in the order the squad is listed.
 POSITION_ORDER = {"GK": 1, "DEF": 2, "MID": 3, "FWD": 4}
@@ -158,3 +158,10 @@ def delete_player(player_id):
     db.session.commit()
     flash(message, "success")
     return redirect(url_for("list_players"))
+
+
+@app.route("/teamsheets")
+def list_teamsheets():
+    """List every teamsheet, with the latest match first."""
+    teamsheets = Teamsheet.query.order_by(Teamsheet.match_date.desc()).all()
+    return render_template("teamsheets.html", teamsheets=teamsheets)

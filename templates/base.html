@@ -18,7 +18,7 @@
             <nav class="site-nav" aria-label="Main">
                 <a href="{{ url_for('index') }}" {% if active_page == "home" %}aria-current="page"{% endif %}>Home</a>
                 <a href="{{ url_for('list_players') }}" {% if active_page == "squad" %}aria-current="page"{% endif %}>Squad</a>
-                <a href="/teamsheets" {% if active_page == "teamsheets" %}aria-current="page"{% endif %}>Teamsheets</a>
+                <a href="{{ url_for('list_teamsheets') }}" {% if active_page == "teamsheets" %}aria-current="page"{% endif %}>Teamsheets</a>
             </nav>
         </div>
     </header>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set active_page = "teamsheets" %}
+
+{% block title %}Teamsheets · Squad Builder{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div>
+            <h1>Teamsheets</h1>
+            <p class="muted">{{ teamsheets|length }} teamsheet{% if teamsheets|length != 1 %}s{% endif %} · latest match date first</p>
+        </div>
+    </div>
+
+    {% if teamsheets %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Match date</th>
+                        <th>Opponent</th>
+                        <th>Venue</th>
+                        <th>Formation</th>
+                        <th>Players picked</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teamsheet in teamsheets %}
+                        <tr>
+                            <td>{{ teamsheet.match_date.strftime("%a %d %b %Y") }}</td>
+                            <td><strong>{{ teamsheet.opponent }}</strong></td>
+                            <td>{{ teamsheet.venue }}</td>
+                            <td>{{ teamsheet.formation }}</td>
+                            <td>{{ teamsheet.count_role("Starting") }} + {{ teamsheet.count_role("Sub") }} subs</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="card">No teamsheets yet.</p>
+    {% endif %}
+{% endblock %}

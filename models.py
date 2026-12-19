@@ -62,6 +62,14 @@ class Teamsheet(db.Model):
         cascade="all, delete-orphan",
     )
 
+    def count_role(self, role):
+        """Return how many players on this teamsheet have the given role."""
+        count = 0
+        for selection in self.selections:
+            if selection.role == role:
+                count += 1
+        return count
+
 
 class TeamsheetPlayer(db.Model):
     """One player picked on one teamsheet, as a starter or a sub."""

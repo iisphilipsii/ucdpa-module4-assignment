@@ -7,7 +7,7 @@
         <p>Build your squad and pick a teamsheet for every match.</p>
         <div class="actions">
             <a class="button" href="{{ url_for('list_players') }}">View squad</a>
-            <a class="button button-secondary" href="/teamsheets">View teamsheets</a>
+            <a class="button button-secondary" href="{{ url_for('list_teamsheets') }}">View teamsheets</a>
         </div>
     </section>
 {% endblock %}
